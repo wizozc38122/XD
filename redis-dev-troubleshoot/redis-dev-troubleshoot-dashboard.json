@@ -130,22 +130,36 @@
   },
   "panels": [
     {
-      "id": 1,
-      "type": "text",
-      "title": "",
+      "id": 2,
+      "type": "row",
+      "title": "這個 Dashboard 怎麼用（點開）",
+      "collapsed": true,
       "gridPos": {
-        "x": 0,
-        "y": 0,
+        "h": 1,
         "w": 24,
-        "h": 11
+        "x": 0,
+        "y": 0
       },
-      "options": {
-        "mode": "markdown",
-        "content": "### 這個 Dashboard 怎麼用\n上方先選 **環境 (Prometheus)** → **Cluster** → **節點**（預設全部）。每個圖表標題旁的 **ⓘ** 都有「看什麼／正常／異常時」說明。\n\n| 症狀 | 先看哪裡 |\n|---|---|\n| 回應變慢、timeout | ② **延遲尖峰**（看類型）、**平均執行時間**、**p99 延遲** → ⑤ **Redis CPU** → ③ **慢查詢** → ⑥ 背景存檔 |\n| 應用程式報錯 | ③ **錯誤回應（依類型）**、**失敗 / 被拒的指令** |\n| 對方說「指令打不進去」、有在用 EVAL / Lua 腳本 | ③b **Lua 佔用主執行緒**、**單次腳本耗時**、**BUSY 錯誤**、**指令排隊的跡象** |\n| 權限錯誤（NOPERM、WRONGPASS） | ③ **權限被拒（依類型）** |\n| 看起來都沒滿、卻 command timeout | ⑤b **15 秒尖峰**、**最忙的那一顆核心**、**網卡使用率**、**TCP 重傳** |\n| 連不上、連線被拒、連線越來越多 | ① 健康總覽 → ⑤ **連線數使用率**、**拒絕連線**、**各帳號連線數** |\n| 想知道是哪個帳號（專案） | ⑤ **各帳號** 開頭的圖表：連線、重連、大回應 |\n| 容器被 OOM kill、Redis 到不了 maxmemory | ④ **實際佔用（RSS）vs 資料用量 vs maxmemory**、**記憶體組成** |\n| 資料不見、讀不到 | ④ **被淘汰的 key**、**命中率**、⑥ 角色變化（failover） |\n| 只有某一台特別忙／特別滿 | ② **每節點 ops**、④ **每個 master 的 key 數**（熱點 key 或 hash tag 集中） |\n\n**這裡看不到的**：各帳號的指令量、延遲、錯誤；慢查詢是哪個帳號、哪個 key；命中率差是哪個 key / 前綴；各前綴佔多少記憶體（Redis 沒有把這些統計提供給監控系統）。"
-      }
+      "panels": [
+        {
+          "id": 1,
+          "type": "text",
+          "title": "",
+          "gridPos": {
+            "x": 0,
+            "y": 1,
+            "w": 24,
+            "h": 11
+          },
+          "options": {
+            "mode": "markdown",
+            "content": "### 這個 Dashboard 怎麼用\n上方先選 **環境 (Prometheus)** → **Cluster** → **節點**（預設全部）。每個圖表標題旁的 **ⓘ** 都有「看什麼／正常／異常時」說明。\n\n| 症狀 | 先看哪裡 |\n|---|---|\n| 回應變慢、timeout | ② **延遲尖峰**（看類型）、**平均執行時間**、**p99 延遲** → ⑤ **Redis CPU** → ③ **慢查詢** → ⑥ 背景存檔 |\n| 應用程式報錯 | ③ **錯誤回應（依類型）**、**失敗 / 被拒的指令** |\n| 對方說「指令打不進去」、有在用 EVAL / Lua 腳本 | ③b **Lua 佔用主執行緒**、**單次腳本耗時**、**BUSY 錯誤**、**指令排隊的跡象** |\n| 權限錯誤（NOPERM、WRONGPASS） | ③ **權限被拒（依類型）** |\n| 看起來都沒滿、卻 command timeout | ⑤b **15 秒尖峰**、**最忙的那一顆核心**、**網卡使用率**、**TCP 重傳** |\n| 連不上、連線被拒、連線越來越多 | ① 健康總覽 → ⑤ **連線數使用率**、**拒絕連線**、**各帳號連線數** |\n| 想知道是哪個帳號（專案） | ⑤ **各帳號** 開頭的圖表：連線、重連、大回應 |\n| 容器被 OOM kill、Redis 到不了 maxmemory | ④ **實際佔用（RSS）vs 資料用量 vs maxmemory**、**記憶體組成** |\n| 資料不見、讀不到 | ④ **被淘汰的 key**、**命中率**、⑥ 角色變化（failover） |\n| 只有某一台特別忙／特別滿 | ② **每節點 ops**、④ **每個 master 的 key 數**（熱點 key 或 hash tag 集中） |\n\n**這裡看不到的**：各帳號的指令量、延遲、錯誤；慢查詢是哪個帳號、哪個 key；命中率差是哪個 key / 前綴；各前綴佔多少記憶體（Redis 沒有把這些統計提供給監控系統）。"
+          }
+        }
+      ]
     },
     {
-      "id": 2,
+      "id": 3,
       "type": "row",
       "title": "① 健康總覽：有沒有東西壞掉",
       "collapsed": false,
@@ -153,12 +167,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 11
+        "y": 1
       },
       "panels": []
     },
     {
-      "id": 3,
+      "id": 4,
       "type": "stat",
       "title": "Cluster 狀態",
       "description": "**看什麼**：Redis Cluster 是否可正常服務（取所有節點裡最差的）。\n\n**正常**：OK。\n\n**異常時**：FAIL 代表有 slot 沒人負責，部分 key 讀寫會失敗；看右邊「Slots 異常」和下方節點清單。",
@@ -168,7 +182,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -244,7 +258,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 5,
       "type": "stat",
       "title": "離線節點",
       "description": "**看什麼**：Redis 沒回應，或 exporter 抓不到資料的節點數。\n\n**正常**：0。\n\n**異常時**：≥1 時看下方節點清單哪一台 Up 是「離線」。",
@@ -254,7 +268,7 @@
       },
       "gridPos": {
         "x": 3,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -313,7 +327,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 6,
       "type": "stat",
       "title": "Slots 異常",
       "description": "**看什麼**：處於 FAIL / PFAIL（疑似失效）的 slot 數（共 16384 個 slot）。\n\n**正常**：0。\n\n**異常時**：> 0 代表有 master 失聯，對應的 key 暫時無法存取，直到 failover 完成。",
@@ -323,7 +337,7 @@
       },
       "gridPos": {
         "x": 6,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -382,7 +396,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 7,
       "type": "stat",
       "title": "複寫斷線",
       "description": "**看什麼**：跟 master 斷線的 replica 數。\n\n**正常**：0。\n\n**異常時**：≥1 時該 master 沒有備援，再掛就會掉資料；看 ⑥ 複寫延遲。",
@@ -392,7 +406,7 @@
       },
       "gridPos": {
         "x": 9,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -451,7 +465,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 8,
       "type": "stat",
       "title": "Master 數",
       "description": "**看什麼**：目前角色是 master 的節點數。\n\n**正常**：跟建置時一樣（例如 3 主 3 從就是 3）。\n\n**異常時**：數字變了 = 發生過 failover 或節點掉了；看 ⑥ 角色變化。",
@@ -461,7 +475,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -516,7 +530,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 9,
       "type": "stat",
       "title": "最短運行時間",
       "description": "**看什麼**：所有節點裡運行最短的那台已經跑多久。\n\n**正常**：很長（天以上）。\n\n**異常時**：只有幾分鐘 = 最近有節點重啟；重啟會清掉沒持久化的資料、觸發完整同步。",
@@ -526,7 +540,7 @@
       },
       "gridPos": {
         "x": 15,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -589,7 +603,7 @@
       }
     },
     {
-      "id": 9,
+      "id": 10,
       "type": "stat",
       "title": "記憶體最滿的節點",
       "description": "**看什麼**：used_memory / maxmemory，取最高的那台。\n\n**正常**：< 70%。\n\n**異常時**：> 85% 要注意：滿了會開始淘汰 key 或拒絕寫入（OOM）。「未設上限」表示 maxmemory=0，請看 ⑦ 主機記憶體。",
@@ -599,7 +613,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -664,7 +678,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 11,
       "type": "stat",
       "title": "連線數最滿的節點",
       "description": "**看什麼**：connected_clients / maxclients，取最高的那台。\n\n**正常**：< 70%。\n\n**異常時**：滿了新連線會被拒絕；看 ⑤ 連線數是不是一直漲（連線洩漏）。",
@@ -674,7 +688,7 @@
       },
       "gridPos": {
         "x": 21,
-        "y": 12,
+        "y": 2,
         "w": 3,
         "h": 4
       },
@@ -738,7 +752,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 12,
       "type": "table",
       "title": "節點清單（現在）",
       "datasource": {
@@ -747,11 +761,11 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 6,
         "w": 24,
         "h": 8
       },
-      "description": "**看什麼**：每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。**記憶體用量**（used_memory）跟 **maxmemory** 比；**主機記憶體** = Redis 回報的主機總記憶體（在容器裡是主機 / VM 的，不是容器上限）。主機記憶體顯示「未收集」= redis_exporter 要加 --include-system-metrics。\n\n**正常**：全部 Up；每台 master 都有一台 replica 且複寫「正常」；各 master 的 ops、key 數差不多。\n\n**異常時**：某台 ops / key 數明顯偏高 = 熱點 key 或 hash tag 把資料集中到同一個 slot。",
+      "description": "**看什麼**：每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。**記憶體用量**（used_memory）跟 **maxmemory** 比；**主機記憶體** = 上方「主機 (node exporter)」選的 node exporter 的 MemTotal，用 instance 的 IP / 主機名（去掉 port）對到 Redis 節點；「未對到主機」= 兩邊 instance 的主機部分不一樣或沒選 node exporter。\n\n**正常**：全部 Up；每台 master 都有一台 replica 且複寫「正常」；各 master 的 ops、key 數差不多。\n\n**異常時**：某台 ops / key 數明顯偏高 = 熱點 key 或 hash tag 把資料集中到同一個 slot。",
       "targets": [
         {
           "datasource": {
@@ -876,7 +890,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (redis_total_system_memory_bytes{job=\"$cluster\"} or redis_memory_used_bytes{job=\"$cluster\"} * 0)",
+          "expr": "max by (instance) ((label_replace(redis_up{job=\"$cluster\"}, \"host\", \"$1\", \"instance\", \"(?:[a-z]+://)?([^:/]+).*\") * 0 + on(host) group_left() max by (host) (label_replace(node_memory_MemTotal_bytes{job=~\"$node_job\"}, \"host\", \"$1\", \"instance\", \"(?:[a-z]+://)?([^:/]+).*\"))) or redis_total_system_memory_bytes{job=\"$cluster\"} or redis_up{job=\"$cluster\"} * 0)",
           "legendFormat": "__auto",
           "refId": "J",
           "range": false,
@@ -919,7 +933,7 @@
               "Value #C": "複寫",
               "redis_version": "版本",
               "Value #D": "運行時間",
-              "Value #E": "ops/s (5分鐘平均)",
+              "Value #E": "ops/s",
               "Value #F": "記憶體用量",
               "Value #I": "maxmemory",
               "Value #J": "主機記憶體",
@@ -1075,55 +1089,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "角色"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 90
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "狀態"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 80
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "複寫"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 70
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "版本"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 80
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "ops/s (5分鐘平均)"
+              "options": "ops/s"
             },
             "properties": [
               {
@@ -1217,7 +1183,7 @@
                     "type": "value",
                     "options": {
                       "0": {
-                        "text": "未收集",
+                        "text": "未對到主機",
                         "color": "text",
                         "index": 0
                       }
@@ -1238,6 +1204,162 @@
                 "value": "short"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "節點"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "角色"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "狀態"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "跟隨 Master"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "複寫"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 56
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "版本"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 64
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "運行時間"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 84
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ops/s"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "記憶體用量"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "maxmemory"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "主機記憶體"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "連線數"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Key 數"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 72
+              }
+            ]
           }
         ]
       },
@@ -1250,7 +1372,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 13,
       "type": "row",
       "title": "② 流量與延遲：變慢先看這裡",
       "collapsed": false,
@@ -1258,12 +1380,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 14
       },
       "panels": []
     },
     {
-      "id": 13,
+      "id": 14,
       "type": "timeseries",
       "title": "每節點每秒指令數 (ops/s)",
       "description": "**看什麼**：每個節點每秒處理多少指令。\n\n**正常**：跟業務流量同步升降；各 master 差不多。\n\n**異常時**：某台特別高 = 熱點 key / slot 不均；加壓但 ops 不再上升 = 到瓶頸了，看下面延遲和 ⑤ CPU。",
@@ -1273,7 +1395,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 15,
         "w": 12,
         "h": 8
       },
@@ -1344,7 +1466,7 @@
       }
     },
     {
-      "id": 14,
+      "id": 15,
       "type": "timeseries",
       "title": "每節點平均執行時間",
       "description": "**看什麼**：Redis 內部執行一個指令平均花多久（**不含網路與排隊**；已排除 INFO、CONFIG、CLUSTER 等監控 / 管理指令）。\n\n**正常**：通常在幾 µs ～ 幾十 µs。\n\n**異常時**：這裡正常但應用程式覺得慢 → 問題在網路、連線池或 client；這裡變高 → 看右邊是哪個指令、③ 慢查詢。",
@@ -1354,7 +1476,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 25,
+        "y": 15,
         "w": 12,
         "h": 8
       },
@@ -1425,7 +1547,7 @@
       }
     },
     {
-      "id": 15,
+      "id": 16,
       "type": "timeseries",
       "title": "各指令 p99 執行時間（Redis 7+）",
       "description": "**看什麼**：每種指令最慢的 1% 要多久（所選節點合併計算；已排除監控 / 管理指令）。Redis 6 以下沒有這項資料。\n\n**正常**：GET / SET 這類簡單指令應在幾十 µs 內。\n\n**異常時**：KEYS、HGETALL、SMEMBERS、LRANGE 0 -1、大範圍 ZRANGE 偏高 = 一次處理太多資料（大 key），會卡住其他指令。",
@@ -1435,7 +1557,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 33,
+        "y": 23,
         "w": 12,
         "h": 8
       },
@@ -1506,7 +1628,7 @@
       }
     },
     {
-      "id": 16,
+      "id": 17,
       "type": "bargauge",
       "title": "這段時間呼叫最多的指令 Top 10",
       "description": "**看什麼**：所選時間範圍內，各指令被呼叫的總次數（已排除監控 / 管理指令）。\n\n**正常**：跟應用程式的預期用法一致。\n\n**異常時**：出現預期外的指令（例如 KEYS、大量 EXISTS / TTL）通常是程式寫法問題。",
@@ -1516,7 +1638,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 33,
+        "y": 23,
         "w": 6,
         "h": 8
       },
@@ -1570,7 +1692,7 @@
       }
     },
     {
-      "id": 17,
+      "id": 18,
       "type": "bargauge",
       "title": "這段時間平均最慢的指令 Top 10",
       "description": "**看什麼**：所選時間範圍內，各指令平均執行時間（已排除監控 / 管理指令）。\n\n**正常**：幾 µs ～ 幾十 µs。\n\n**異常時**：排前面且呼叫次數也多的指令最值得優化。",
@@ -1580,7 +1702,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 33,
+        "y": 23,
         "w": 6,
         "h": 8
       },
@@ -1634,7 +1756,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 19,
       "type": "timeseries",
       "title": "快取命中率",
       "description": "**看什麼**：讀取時 key 存在的比例 = hits / (hits + misses)。\n\n**正常**：當快取用時通常 > 80%（依業務而定）。\n\n**異常時**：突然下降 = key 過期 / 被淘汰 / 程式讀錯 key，請求會打到後端資料庫。",
@@ -1644,7 +1766,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 41,
+        "y": 31,
         "w": 8,
         "h": 8
       },
@@ -1717,7 +1839,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 20,
       "type": "timeseries",
       "title": "網路流量（正值收、負值送）",
       "description": "**看什麼**：每個節點每秒收送多少資料。\n\n**正常**：跟 ops 同步升降。\n\n**異常時**：送出量遠大於收入且很高 = 有指令一次讀很大的值（大 key、HGETALL 大 hash）；接近網卡上限會變慢。",
@@ -1727,7 +1849,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 41,
+        "y": 31,
         "w": 8,
         "h": 8
       },
@@ -1810,7 +1932,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 21,
       "type": "timeseries",
       "title": "最近最大的單次回應 / 請求",
       "description": "**看什麼**：最近幾秒內，單一 client 收到的最大回應（輸出緩衝）與送進來的最大請求（輸入緩衝）。\n\n**正常**：幾 KB 以內。\n\n**異常時**：回應很大 = 有指令一次讀大 key（HGETALL、SMEMBERS、LRANGE 0 -1、MGET 大量 key）；請求很大 = 一次寫入大值或大批量。要知道是哪個 key，可用 `redis-cli --bigkeys` 或 `MEMORY USAGE <key>` 查。",
@@ -1820,7 +1942,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 41,
+        "y": 31,
         "w": 8,
         "h": 8
       },
@@ -1902,7 +2024,7 @@
       }
     },
     {
-      "id": 21,
+      "id": 22,
       "type": "timeseries",
       "title": "延遲尖峰（Redis 記錄，依類型）",
       "description": "**看什麼**：Redis 自己記錄的延遲尖峰：內部任何動作超過門檻（latency-monitor-threshold）就記一筆，依類型分。每個點表示那個時間附近發生過尖峰（同一次會連續顯示幾個點），確切時間看右邊表格。\n\n**正常**：沒有點，或偶爾零星幾個。\n\n**異常時**：**command** 慢指令（程式要改：大 key、O(N) 指令）　**fast-command** 連 GET / SET 都慢（主機問題：CPU 被搶、swap）　**fork** 背景存檔複製行程（資料量大時更久）　**aof-*** 寫 AOF 檔慢（磁碟）　**expire-cycle** 一次大量 key 過期　**eviction-*** 記憶體滿在淘汰 key",
@@ -1912,7 +2034,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 49,
+        "y": 39,
         "w": 14,
         "h": 8
       },
@@ -1984,7 +2106,7 @@
       }
     },
     {
-      "id": 22,
+      "id": 23,
       "type": "table",
       "title": "最近一次延遲尖峰（每台、每種）",
       "datasource": {
@@ -1993,7 +2115,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 49,
+        "y": 39,
         "w": 10,
         "h": 8
       },
@@ -2107,7 +2229,7 @@
       }
     },
     {
-      "id": 23,
+      "id": 24,
       "type": "row",
       "title": "③ 錯誤與慢查詢：程式有沒有出錯",
       "collapsed": false,
@@ -2115,12 +2237,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 57
+        "y": 47
       },
       "panels": []
     },
     {
-      "id": 24,
+      "id": 25,
       "type": "timeseries",
       "title": "錯誤回應（依類型）",
       "description": "**看什麼**：Redis 回給 client 的錯誤，每分鐘幾次（Redis 6.2+）。某種錯誤第一次出現也算得到。\n\n**正常**：接近 0。\n\n**異常時**：**OOM** 記憶體滿　**MOVED / ASK** client 沒用 cluster 模式或 slot 搬移中　**NOPERM / WRONGPASS** 帳號權限或密碼　**WRONGTYPE** 程式對錯的資料型別下指令　**BUSY** Lua / Function 跑太久　**LOADING** 節點剛重啟還在載入資料",
@@ -2130,7 +2252,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 58,
+        "y": 48,
         "w": 6,
         "h": 8
       },
@@ -2200,7 +2322,7 @@
       }
     },
     {
-      "id": 25,
+      "id": 26,
       "type": "timeseries",
       "title": "失敗 / 被拒的指令（Redis 7+）",
       "description": "**看什麼**：依指令列出執行失敗（failed）與執行前就被拒（rejected，例如權限、OOM、參數錯）的次數／秒。\n\n**正常**：接近 0。\n\n**異常時**：對照左邊錯誤類型，就知道是哪個指令出錯。",
@@ -2210,7 +2332,7 @@
       },
       "gridPos": {
         "x": 6,
-        "y": 58,
+        "y": 48,
         "w": 6,
         "h": 8
       },
@@ -2292,7 +2414,7 @@
       }
     },
     {
-      "id": 26,
+      "id": 27,
       "type": "timeseries",
       "title": "新增慢查詢",
       "description": "**看什麼**：每個節點新增幾筆慢查詢（執行超過 slowlog-log-slower-than，預設 10ms）。\n\n**正常**：0 或偶爾 1、2 筆。\n\n**異常時**：持續增加 → 用 `SLOWLOG GET` 看是哪個指令、哪個 key、從哪個 ip:port 來的。",
@@ -2302,7 +2424,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 58,
+        "y": 48,
         "w": 6,
         "h": 8
       },
@@ -2372,7 +2494,7 @@
       }
     },
     {
-      "id": 27,
+      "id": 28,
       "type": "timeseries",
       "title": "權限被拒（依類型）",
       "description": "**看什麼**：被 ACL 擋下的次數／秒。Redis 不會在這裡記是哪個帳號。\n\n**正常**：0。\n\n**異常時**：**密碼錯誤** 設定檔帳密錯或密碼剛換　**指令無權限** 程式用了帳號沒開的指令　**key 不在權限內** 讀寫了別的專案的 key 前綴。要知道是哪個帳號、哪個 key：`ACL LOG`。",
@@ -2382,7 +2504,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 58,
+        "y": 48,
         "w": 6,
         "h": 8
       },
@@ -2488,7 +2610,7 @@
       }
     },
     {
-      "id": 28,
+      "id": 29,
       "type": "row",
       "title": "③b Lua 腳本（EVAL / FCALL）：是不是腳本佔住 Redis、卡住其他指令",
       "collapsed": false,
@@ -2496,17 +2618,17 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 66
+        "y": 56
       },
       "panels": []
     },
     {
-      "id": 29,
+      "id": 30,
       "type": "text",
       "title": "",
       "gridPos": {
         "x": 0,
-        "y": 67,
+        "y": 57,
         "w": 9,
         "h": 8
       },
@@ -2516,7 +2638,7 @@
       }
     },
     {
-      "id": 30,
+      "id": 31,
       "type": "stat",
       "title": "其他指令要排多久（這段時間最高）",
       "description": "**看什麼**：exporter 每 15 秒連進 Redis 下幾個簡單指令（INFO 等），這些指令跟應用程式的指令一樣要排隊。這裡是時間範圍內最久的一次（最慢的節點）。\n\n**正常**：幾 ms～幾十 ms。\n\n**異常時**：到秒級 = Redis 主執行緒被佔住，每個指令都在排隊；這就是應用程式 command timeout 的原因。",
@@ -2526,7 +2648,7 @@
       },
       "gridPos": {
         "x": 9,
-        "y": 67,
+        "y": 57,
         "w": 5,
         "h": 8
       },
@@ -2589,7 +2711,7 @@
       }
     },
     {
-      "id": 31,
+      "id": 32,
       "type": "stat",
       "title": "Lua 佔用主執行緒（這段時間最高）",
       "description": "**看什麼**：時間範圍內，腳本佔掉主執行緒時間的最高比例（每分鐘看一次，取最忙的節點）。\n\n**正常**：< 30%。\n\n**異常時**：> 80% = 那一分鐘 Redis 幾乎都在跑腳本，其他指令都在排隊。",
@@ -2599,7 +2721,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 67,
+        "y": 57,
         "w": 5,
         "h": 4
       },
@@ -2664,7 +2786,7 @@
       }
     },
     {
-      "id": 32,
+      "id": 33,
       "type": "stat",
       "title": "單次腳本平均耗時（這段時間最高）",
       "description": "**看什麼**：時間範圍內，每次 EVAL / EVALSHA / FCALL 平均跑多久的最高值（每分鐘看一次）。\n\n**正常**：1 ms 以內。\n\n**異常時**：幾十 ms 以上 = 每次腳本都讓其他指令等那麼久；> 5 秒會讓其他指令收到 BUSY。",
@@ -2674,7 +2796,7 @@
       },
       "gridPos": {
         "x": 19,
-        "y": 67,
+        "y": 57,
         "w": 5,
         "h": 4
       },
@@ -2738,7 +2860,7 @@
       }
     },
     {
-      "id": 33,
+      "id": 34,
       "type": "stat",
       "title": "腳本呼叫次數（這段時間）",
       "description": "**看什麼**：時間範圍內 EVAL / EVALSHA / FCALL 總共被呼叫幾次。\n\n**正常**：依業務。\n\n**異常時**：次數不多但左邊佔用很高 = 單一腳本很重（一次處理很多 key / 大迴圈）。",
@@ -2748,7 +2870,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 71,
+        "y": 61,
         "w": 5,
         "h": 4
       },
@@ -2805,7 +2927,7 @@
       }
     },
     {
-      "id": 34,
+      "id": 35,
       "type": "stat",
       "title": "BUSY 錯誤（這段時間）",
       "description": "**看什麼**：其他指令因為腳本跑太久被 Redis 直接拒絕（BUSY Redis is busy running a script）的次數。\n\n**正常**：0。\n\n**異常時**：> 0 = 有腳本跑超過 busy-reply-threshold（預設 5 秒），這段時間其他指令全部失敗。",
@@ -2815,7 +2937,7 @@
       },
       "gridPos": {
         "x": 19,
-        "y": 71,
+        "y": 61,
         "w": 5,
         "h": 4
       },
@@ -2875,7 +2997,7 @@
       }
     },
     {
-      "id": 35,
+      "id": 36,
       "type": "timeseries",
       "title": "其他指令要排多久（exporter 實測）",
       "description": "**看什麼**：exporter 每 15 秒連進 Redis 查一輪（INFO 等幾個簡單指令）花多久。這些指令本身幾乎不花時間，多出來的都是排在別人後面等。Redis 沒有「佇列長度」指標，這條線就是排隊的實測值。黃線 0.1 秒、紅線 1 秒。\n\n**正常**：幾 ms～幾十 ms，而且平穩。\n\n**異常時**：跟左上 Lua 佔用同時升高到秒級 = 腳本把 Redis 佔住，其他人的指令都在排隊（對方說「指令打不進去」）；Lua 不高但這條也升高 = 是別的大指令或主機問題，看 ⑤b。",
@@ -2885,7 +3007,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 75,
+        "y": 65,
         "w": 12,
         "h": 8
       },
@@ -2963,7 +3085,7 @@
       }
     },
     {
-      "id": 36,
+      "id": 37,
       "type": "timeseries",
       "title": "指令排隊的跡象（client 端）",
       "description": "**看什麼**：Redis 忙著跑腳本時，其他 client 送來的指令會堆在輸入緩衝等著；等太久的 client 會逾時、斷線再重連。\n\n**正常**：輸入緩衝幾 KB 以內；新建連線很低。\n\n**異常時**：跟左上 Lua 佔用同時升高 = 指令在排隊等腳本跑完（對方說「指令打不進去」就是這個）。",
@@ -2973,7 +3095,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 75,
+        "y": 65,
         "w": 12,
         "h": 8
       },
@@ -3072,7 +3194,7 @@
       }
     },
     {
-      "id": 37,
+      "id": 38,
       "type": "timeseries",
       "title": "主執行緒被 Lua 佔掉多少（每秒有幾成在跑腳本）",
       "description": "**看什麼**：每秒有多少時間在執行腳本（含腳本裡 redis.call 的時間）。虛線是主執行緒 CPU。紅線 80%。\n\n**正常**：低於 30%。\n\n**異常時**：Lua 的線貼近 CPU 線、接近 100% = Redis 的忙碌幾乎都是腳本造成，這段時間其他指令只能排隊。",
@@ -3082,7 +3204,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 83,
+        "y": 73,
         "w": 12,
         "h": 8
       },
@@ -3195,7 +3317,7 @@
       }
     },
     {
-      "id": 38,
+      "id": 39,
       "type": "timeseries",
       "title": "每次腳本耗時 vs 一般指令",
       "description": "**看什麼**：腳本（依指令）每次平均跑多久，和一般指令（GET / SET / HGET… 其他所有指令）的平均。Redis 7+ 另有腳本的 p99。一般指令只算在 Redis 裡執行的時間，**不含排隊**。\n\n**正常**：都在 1 ms 以內。\n\n**異常時**：腳本是 ms～秒級、一般指令還是 µs 級，但應用程式 timeout = 一般指令卡在腳本後面排隊。",
@@ -3205,7 +3327,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 83,
+        "y": 73,
         "w": 12,
         "h": 8
       },
@@ -3301,7 +3423,7 @@
       }
     },
     {
-      "id": 39,
+      "id": 40,
       "type": "timeseries",
       "title": "腳本呼叫次數 vs 全部指令（每秒）",
       "description": "**看什麼**：每秒有幾次腳本呼叫，和 Redis 每秒處理的全部指令數（含腳本裡的 redis.call）。\n\n**正常**：腳本佔全部的一小部分。\n\n**異常時**：腳本次數不多、但左上 Lua 佔用很高 = 每個腳本都很重；全部指令數掉下去 = 其他人的指令被擠掉了。",
@@ -3311,7 +3433,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 91,
+        "y": 81,
         "w": 12,
         "h": 8
       },
@@ -3395,7 +3517,7 @@
       }
     },
     {
-      "id": 40,
+      "id": 41,
       "type": "timeseries",
       "title": "BUSY 與腳本錯誤（每分鐘次數）",
       "description": "**看什麼**：**BUSY** 其他指令因腳本跑太久被拒　**NOSCRIPT** EVALSHA 找不到腳本（節點重啟 / failover 後要重新 SCRIPT LOAD）　**UNKILLABLE** 腳本已經寫入資料、不能用 SCRIPT KILL 停（只能 SHUTDOWN NOSAVE）。另列腳本本身執行失敗的次數。\n\n**正常**：全部 0。\n\n**異常時**：BUSY > 0 是腳本卡住 Redis 最直接的證據：那段時間所有其他指令都被拒絕。",
@@ -3405,7 +3527,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 91,
+        "y": 81,
         "w": 12,
         "h": 8
       },
@@ -3488,7 +3610,7 @@
       }
     },
     {
-      "id": 41,
+      "id": 42,
       "type": "row",
       "title": "④ 記憶體與 Key：會不會滿、資料會不會不見",
       "collapsed": false,
@@ -3496,12 +3618,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 99
+        "y": 89
       },
       "panels": []
     },
     {
-      "id": 42,
+      "id": 43,
       "type": "timeseries",
       "title": "記憶體使用率",
       "description": "**看什麼**：used_memory / maxmemory。黃線 70%、紅線 85%。\n\n**正常**：< 70% 且平穩。\n\n**異常時**：一直往上爬不回落 = key 沒設 TTL 或有東西沒清。maxmemory=0（沒設上限）時這張沒資料，請看 ⑦ 主機記憶體。",
@@ -3511,7 +3633,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 100,
+        "y": 90,
         "w": 8,
         "h": 8
       },
@@ -3593,7 +3715,7 @@
       }
     },
     {
-      "id": 43,
+      "id": 44,
       "type": "timeseries",
       "title": "記憶體使用量",
       "description": "**看什麼**：每個節點 Redis 用了多少記憶體。\n\n**正常**：跟資料量成正比、平穩。\n\n**異常時**：突然暴增 = 寫入大量資料或有大 key；replica 比 master 大很多可能是複寫緩衝積壓。",
@@ -3603,7 +3725,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 100,
+        "y": 90,
         "w": 8,
         "h": 8
       },
@@ -3674,7 +3796,7 @@
       }
     },
     {
-      "id": 44,
+      "id": 45,
       "type": "timeseries",
       "title": "記憶體碎片率",
       "description": "**看什麼**：作業系統實際給 Redis 的記憶體 ÷ Redis 自己算的用量。黃線 1.5。\n\n**正常**：1.0 ～ 1.5。\n\n**異常時**：> 1.5 浪費較多記憶體（大量刪改後常見）；資料量很小時數字會偏高，可忽略。",
@@ -3684,7 +3806,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 100,
+        "y": 90,
         "w": 8,
         "h": 8
       },
@@ -3759,7 +3881,7 @@
       }
     },
     {
-      "id": 45,
+      "id": 46,
       "type": "timeseries",
       "title": "實際佔用（RSS）vs 資料用量 vs maxmemory",
       "description": "**看什麼**：**實際佔用** = 作業系統真正給 Redis 的記憶體，Docker / K8s 的記憶體上限、OOM kill 看的是這個。**資料用量**（used_memory）= Redis 自己算的，maxmemory 只跟這個比，不含碎片和程式開銷。**用滿 maxmemory 時預估實際佔用** = maxmemory × 現在的碎片率。\n\n**正常**：「用滿時預估」比容器記憶體上限低一截（至少留 20～30%，有開存檔要留更多）。\n\n**異常時**：「用滿時預估」超過容器上限 = 資料還沒到 maxmemory 容器就先被 OOM kill，maxmemory 要調低。例如上限 32G、maxmemory 30gb、碎片率 1.3 → 用滿時約 39G，資料大概 24G 左右就撞到 32G。",
@@ -3769,7 +3891,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 108,
+        "y": 98,
         "w": 12,
         "h": 9
       },
@@ -3927,7 +4049,7 @@
       }
     },
     {
-      "id": 46,
+      "id": 47,
       "type": "timeseries",
       "title": "Lua 腳本快取（腳本數 / 佔用記憶體）",
       "description": "**看什麼**：Redis 快取了幾支 EVAL 腳本、佔多少記憶體。每個**不同內容**的腳本都會被快取，直到 SCRIPT FLUSH。\n\n**正常**：腳本數固定（程式用固定腳本 + EVALSHA）。\n\n**異常時**：腳本數一直往上加 = 程式每次把參數寫進腳本內容（動態組 EVAL），記憶體會一直長，應改成固定腳本、參數用 KEYS / ARGV 傳。",
@@ -3937,7 +4059,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 108,
+        "y": 98,
         "w": 12,
         "h": 9
       },
@@ -4036,7 +4158,7 @@
       }
     },
     {
-      "id": 47,
+      "id": 48,
       "type": "table",
       "title": "記憶體組成（現在，每個節點）",
       "datasource": {
@@ -4045,11 +4167,11 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 117,
+        "y": 107,
         "w": 24,
         "h": 7
       },
-      "description": "**看什麼**：每個節點的記憶體拆開來看。**上次存檔多吃** = 最近一次背景存檔（RDB / AOF 重寫）期間，因為 fork 後資料被改動而多複製的記憶體（copy-on-write），存檔時實際佔用要再加上這一塊。**主機記憶體** = Redis 回報的主機總記憶體（容器裡是主機 / VM 的，不是容器上限）；「未收集」= redis_exporter 要加 --include-system-metrics。\n\n**正常**：「用滿時預估實際佔用 + 上次存檔多吃」比容器記憶體上限低。\n\n**異常時**：超過容器上限 = 存檔或資料長到某個量時會被 OOM kill；client 緩衝很大 = 有 client 讀大 key 或讀太慢；Lua 腳本很大 = 動態組 EVAL 腳本。",
+      "description": "**看什麼**：每個節點的記憶體拆開來看。**上次存檔多吃** = 最近一次背景存檔（RDB / AOF 重寫）期間，因為 fork 後資料被改動而多複製的記憶體（copy-on-write），存檔時實際佔用要再加上這一塊。**主機記憶體** = 上方「主機 (node exporter)」選的 node exporter 的 MemTotal，用 instance 的 IP / 主機名（去掉 port）對到 Redis 節點；「未對到主機」= 兩邊 instance 的主機部分不一樣或沒選 node exporter。\n\n**正常**：「用滿時預估實際佔用 + 上次存檔多吃」比容器記憶體上限低。\n\n**異常時**：超過容器上限 = 存檔或資料長到某個量時會被 OOM kill；client 緩衝很大 = 有 client 讀大 key 或讀太慢；Lua 腳本很大 = 動態組 EVAL 腳本。",
       "targets": [
         {
           "datasource": {
@@ -4096,7 +4218,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (redis_total_system_memory_bytes{job=\"$cluster\",instance=~\"$instance\"} or redis_memory_used_bytes{job=\"$cluster\",instance=~\"$instance\"} * 0)",
+          "expr": "max by (instance) (max by (instance) ((label_replace(redis_up{job=\"$cluster\",instance=~\"$instance\"}, \"host\", \"$1\", \"instance\", \"(?:[a-z]+://)?([^:/]+).*\") * 0 + on(host) group_left() max by (host) (label_replace(node_memory_MemTotal_bytes{job=~\"$node_job\"}, \"host\", \"$1\", \"instance\", \"(?:[a-z]+://)?([^:/]+).*\"))) or redis_total_system_memory_bytes{job=\"$cluster\",instance=~\"$instance\"} or redis_up{job=\"$cluster\",instance=~\"$instance\"} * 0))",
           "legendFormat": "__auto",
           "refId": "K",
           "range": false,
@@ -4261,18 +4383,6 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "節點"
-            },
-            "properties": [
-              {
-                "id": "custom.minWidth",
-                "value": 160
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "碎片率"
             },
             "properties": [
@@ -4330,7 +4440,7 @@
                     "type": "value",
                     "options": {
                       "0": {
-                        "text": "未收集",
+                        "text": "未對到主機",
                         "color": "text",
                         "index": 0
                       }
@@ -4360,6 +4470,150 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "節點"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "實際佔用"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "資料用量"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "maxmemory"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "主機記憶體"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "碎片率"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "用滿時預估實際佔用"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "上次存檔多吃"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "其中：資料"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "其中：client 緩衝"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 136
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "其中：複寫緩衝"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "其中：Lua"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 88
+              }
+            ]
           }
         ]
       },
@@ -4372,7 +4626,7 @@
       }
     },
     {
-      "id": 48,
+      "id": 49,
       "type": "timeseries",
       "title": "每個 master 的 Key 數",
       "description": "**看什麼**：每個 master 上有幾個 key（不算 replica，避免重複）。\n\n**正常**：各 master 差不多。\n\n**異常時**：某台特別多 = hash tag（{...}）讓大量 key 落在同一個 slot。",
@@ -4382,7 +4636,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 124,
+        "y": 114,
         "w": 8,
         "h": 8
       },
@@ -4453,7 +4707,7 @@
       }
     },
     {
-      "id": 49,
+      "id": 50,
       "type": "timeseries",
       "title": "有設 TTL 的 key 比例",
       "description": "**看什麼**：所有 key 裡有設過期時間的比例（只算 master）。\n\n**正常**：依業務：純快取應接近 100%。\n\n**異常時**：比例很低且記憶體一直漲 → 程式可能忘了設 TTL，資料只增不減。",
@@ -4463,7 +4717,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 124,
+        "y": 114,
         "w": 8,
         "h": 8
       },
@@ -4534,7 +4788,7 @@
       }
     },
     {
-      "id": 50,
+      "id": 51,
       "type": "timeseries",
       "title": "過期與被淘汰的 key",
       "description": "**看什麼**：每秒有幾個 key 因 TTL 到期被刪（過期），或因記憶體滿被迫刪掉（淘汰）。只算 master。\n\n**正常**：過期：依業務；**淘汰：0**。\n\n**異常時**：淘汰 > 0 = 記憶體滿了，Redis 在刪還沒過期的資料，應用程式會讀不到 → 加記憶體或清資料。",
@@ -4544,7 +4798,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 124,
+        "y": 114,
         "w": 8,
         "h": 8
       },
@@ -4642,7 +4896,7 @@
       }
     },
     {
-      "id": 51,
+      "id": 52,
       "type": "row",
       "title": "⑤ CPU、連線與帳號：瓶頸在哪、是哪個帳號",
       "collapsed": false,
@@ -4650,12 +4904,12 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 132
+        "y": 122
       },
       "panels": []
     },
     {
-      "id": 52,
+      "id": 53,
       "type": "timeseries",
       "title": "Redis CPU（主執行緒）",
       "description": "**看什麼**：Redis 用掉多少 CPU。Redis 指令是單執行緒處理，**100% 就是這台的極限**，加 CPU 核心沒用。紅線 80%。\n\n**正常**：< 80%。\n\n**異常時**：接近 100% → 這台已滿載：把熱點 key 分散到其他節點、減少大 key 操作、或加 master 分擔。",
@@ -4665,7 +4919,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 133,
+        "y": 123,
         "w": 12,
         "h": 8
       },
@@ -4742,7 +4996,7 @@
       }
     },
     {
-      "id": 53,
+      "id": 54,
       "type": "timeseries",
       "title": "連線數",
       "description": "**看什麼**：每個節點目前的 client 連線數。\n\n**正常**：穩定在一個值（連線池大小 × 應用程式數量）。\n\n**異常時**：一直往上漲不下來 = 連線洩漏（沒歸還連線池或沒關閉）。",
@@ -4752,7 +5006,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 133,
+        "y": 123,
         "w": 12,
         "h": 8
       },
@@ -4823,7 +5077,7 @@
       }
     },
     {
-      "id": 54,
+      "id": 55,
       "type": "timeseries",
       "title": "新建連線（每秒）",
       "description": "**看什麼**：每秒有幾條新連線進來。\n\n**正常**：很低（連線池建好後就重複使用）。\n\n**異常時**：持續很高 = client 沒用連線池、每次請求都重新連線，會拖慢速度並耗 CPU。",
@@ -4833,7 +5087,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 141,
+        "y": 131,
         "w": 8,
         "h": 7
       },
@@ -4904,7 +5158,7 @@
       }
     },
     {
-      "id": 55,
+      "id": 56,
       "type": "timeseries",
       "title": "連線數使用率",
       "description": "**看什麼**：connected_clients / maxclients。黃線 70%、紅線 85%。\n\n**正常**：< 70%。\n\n**異常時**：滿了新連線會被拒絕。",
@@ -4914,7 +5168,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 141,
+        "y": 131,
         "w": 8,
         "h": 7
       },
@@ -4995,7 +5249,7 @@
       }
     },
     {
-      "id": 56,
+      "id": 57,
       "type": "timeseries",
       "title": "拒絕連線（每秒）",
       "description": "**看什麼**：因為超過 maxclients 被拒絕的連線數。\n\n**正常**：0。\n\n**異常時**：> 0 時應用程式會連不上 → 查連線洩漏或調高 maxclients。",
@@ -5005,7 +5259,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 141,
+        "y": 131,
         "w": 8,
         "h": 7
       },
@@ -5075,7 +5329,7 @@
       }
     },
     {
-      "id": 57,
+      "id": 58,
       "type": "timeseries",
       "title": "各帳號連線數",
       "description": "**看什麼**：依 ACL 帳號分的連線數（不含 replica 複寫連線與 exporter 自己）。帳號通常對應一個專案。\n\n**正常**：每個帳號穩定在自己的連線池大小。\n\n**異常時**：某個帳號一直往上漲 = 那個專案連線洩漏；突然歸零 = 那個專案斷線或密碼錯。",
@@ -5085,7 +5339,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 148,
+        "y": 138,
         "w": 12,
         "h": 8
       },
@@ -5157,7 +5411,7 @@
       }
     },
     {
-      "id": 58,
+      "id": 59,
       "type": "timeseries",
       "title": "各帳號新建連線（每分鐘）",
       "description": "**看什麼**：每個帳號最近 1 分鐘新開了幾條連線。抓取間隔內開了又關的連線看不到，實際只會更多。\n\n**正常**：接近 0（連線池建好後重複使用）。\n\n**異常時**：持續有值 = 那個專案沒用連線池、每次請求都重新連線，會拖慢速度、耗 Redis CPU。",
@@ -5167,7 +5421,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 148,
+        "y": 138,
         "w": 12,
         "h": 8
       },
@@ -5239,7 +5493,7 @@
       }
     },
     {
-      "id": 59,
+      "id": 60,
       "type": "timeseries",
       "title": "各帳號最大單次回應（大 key 線索）",
       "description": "**看什麼**：每個帳號的連線當下積壓在 Redis 的回應大小（輸出緩衝），取每個帳號最大的一條。這是抓取瞬間的取樣，回應很快送完的可能抓不到。\n\n**正常**：幾 KB 以內。\n\n**異常時**：某個帳號常出現 MB 級 = 那個專案在一次讀大 key（HGETALL、SMEMBERS、LRANGE 0 -1 等）。",
@@ -5249,7 +5503,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 156,
+        "y": 146,
         "w": 12,
         "h": 8
       },
@@ -5320,7 +5574,7 @@
       }
     },
     {
-      "id": 60,
+      "id": 61,
       "type": "table",
       "title": "各帳號 × 來源主機（現在）",
       "datasource": {
@@ -5329,7 +5583,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 156,
+        "y": 146,
         "w": 12,
         "h": 8
       },
@@ -5462,7 +5716,7 @@
       }
     },
     {
-      "id": 61,
+      "id": 62,
       "type": "row",
       "title": "⑤b 看起來沒滿、卻 command timeout：短暫爆滿與主機 / 網路瓶頸",
       "collapsed": false,
@@ -5470,17 +5724,17 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 164
+        "y": 154
       },
       "panels": []
     },
     {
-      "id": 62,
+      "id": 63,
       "type": "text",
       "title": "",
       "gridPos": {
         "x": 0,
-        "y": 165,
+        "y": 155,
         "w": 9,
         "h": 8
       },
@@ -5490,7 +5744,7 @@
       }
     },
     {
-      "id": 63,
+      "id": 64,
       "type": "timeseries",
       "title": "Redis 主執行緒 CPU：15 秒尖峰 vs 1 分鐘平均",
       "description": "**看什麼**：實線是每 15 秒（兩次抓取之間）的 CPU，虛線是 1 分鐘平均。Redis 指令是單執行緒，100% 就是極限。\n\n**正常**：實線也低於 80%。\n\n**異常時**：實線常碰到 100%、虛線只有一半左右 = 有短暫爆滿，這段時間其他 client 的指令在排隊；對照 ② 每節點 ops、③b Lua、② 最大的單次回應，看是哪種指令造成。15 秒內更短的爆滿還是看不到，要用 redis-cli 每秒看。",
@@ -5500,7 +5754,7 @@
       },
       "gridPos": {
         "x": 9,
-        "y": 165,
+        "y": 155,
         "w": 15,
         "h": 8
       },
@@ -5611,7 +5865,7 @@
       }
     },
     {
-      "id": 64,
+      "id": 65,
       "type": "timeseries",
       "title": "主機：最忙的那一顆 CPU 核心",
       "description": "**看什麼**：Redis 主機上最忙的一顆核心（15 秒解析度），以及其中處理網路中斷（softirq）的比例。虛線是所有核心的平均。\n\n**正常**：最忙的核心也低於 80%。\n\n**異常時**：平均很低、但某一顆核心滿了 = 單核瓶頸：網路中斷都擠在同一顆（softirq 高，要調 RPS / irqbalance）、docker-proxy 轉送（Docker 用 -p 開 port，可改 host network）、或 Redis 主執行緒跟它們搶同一顆。",
@@ -5621,7 +5875,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 173,
+        "y": 163,
         "w": 8,
         "h": 8
       },
@@ -5745,7 +5999,7 @@
       }
     },
     {
-      "id": 65,
+      "id": 66,
       "type": "timeseries",
       "title": "主機：網卡使用率（÷ 網卡速度）",
       "description": "**看什麼**：每張網卡收 / 送的量 ÷ 網卡速度（15 秒解析度）。虛擬機或部分虛擬網卡不回報速度，就不會有線。\n\n**正常**：低於 70%。\n\n**異常時**：接近 100% = 網卡滿了，所有 client 的回應都在排隊，Redis 本身卻不忙；通常是大 key / 大回應（看 ② 最大的單次回應）。",
@@ -5755,7 +6009,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 173,
+        "y": 163,
         "w": 8,
         "h": 8
       },
@@ -5844,7 +6098,7 @@
       }
     },
     {
-      "id": 66,
+      "id": 67,
       "type": "timeseries",
       "title": "主機：TCP 重傳、連線佇列溢出、conntrack",
       "description": "**看什麼**：**TCP 重傳率** = 重送的封包 ÷ 送出的封包　**連線佇列溢出** = 新連線來不及接、被丟掉（每秒）　**conntrack 使用率** = 連線追蹤表用了幾成（Docker / iptables NAT 會用到）。\n\n**正常**：重傳率 < 1%；溢出 0；conntrack < 70%。\n\n**異常時**：重傳率高 = 網路掉封包，client 要等重送（常見 200ms 起跳）；溢出 > 0 = 連線進不來（tcp-backlog / somaxconn 太小）；conntrack 接近 100% = 新連線被丟。",
@@ -5854,7 +6108,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 173,
+        "y": 163,
         "w": 8,
         "h": 8
       },
@@ -5968,7 +6222,7 @@
       }
     },
     {
-      "id": 71,
+      "id": 72,
       "type": "row",
       "title": "⑥ 複寫、Failover 與背景存檔（點開）",
       "collapsed": true,
@@ -5976,11 +6230,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 181
+        "y": 171
       },
       "panels": [
         {
-          "id": 67,
+          "id": 68,
           "type": "state-timeline",
           "title": "角色變化（failover 時間軸）",
           "description": "**看什麼**：每個節點在這段時間是 master 還是 replica。\n\n**正常**：整段不變。\n\n**異常時**：顏色切換的時間點 = 發生 failover；對照應用程式錯誤的時間。",
@@ -5990,7 +6244,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 182,
+            "y": 172,
             "w": 12,
             "h": 7
           },
@@ -6051,7 +6305,7 @@
           }
         },
         {
-          "id": 68,
+          "id": 69,
           "type": "state-timeline",
           "title": "背景存檔中（RDB / AOF 重寫）",
           "description": "**看什麼**：節點是否正在做背景存檔。存檔會 fork 行程，fork 那一下主執行緒會停住。\n\n**正常**：偶爾出現、很短。\n\n**異常時**：延遲突刺剛好對上這裡 = 存檔造成；資料量大時 fork 更久，見右下「fork 耗時」。",
@@ -6061,7 +6315,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 182,
+            "y": 172,
             "w": 12,
             "h": 7
           },
@@ -6122,7 +6376,7 @@
           }
         },
         {
-          "id": 69,
+          "id": 70,
           "type": "timeseries",
           "title": "複寫延遲（replica 落後多少資料）",
           "description": "**看什麼**：master 已寫入、但 replica 還沒收到的資料量。\n\n**正常**：接近 0。\n\n**異常時**：持續上升 = replica 跟不上寫入速度；此時 failover 會遺失這段資料。",
@@ -6132,7 +6386,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 189,
+            "y": 179,
             "w": 12,
             "h": 7
           },
@@ -6203,7 +6457,7 @@
           }
         },
         {
-          "id": 70,
+          "id": 71,
           "type": "timeseries",
           "title": "fork 耗時（最近一次）",
           "description": "**看什麼**：最近一次背景存檔 fork 花多久，這段時間 Redis 完全停住。\n\n**正常**：幾 ms ～ 幾十 ms。\n\n**異常時**：> 100ms 會造成明顯延遲突刺；記憶體越大越久。",
@@ -6213,7 +6467,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 189,
+            "y": 179,
             "w": 12,
             "h": 7
           },
@@ -6285,7 +6539,7 @@
       ]
     },
     {
-      "id": 76,
+      "id": 77,
       "type": "row",
       "title": "⑦ 主機資源（node exporter，點開）",
       "collapsed": true,
@@ -6293,11 +6547,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 182
+        "y": 172
       },
       "panels": [
         {
-          "id": 72,
+          "id": 73,
           "type": "timeseries",
           "title": "主機 CPU 使用率",
           "description": "**看什麼**：Redis 所在主機的整體 CPU（所有核心平均）。紅線 80%。\n\n**正常**：< 80%。\n\n**異常時**：主機 CPU 很高但 ⑤ Redis CPU 不高 = 被同主機的其他程式搶資源。",
@@ -6307,7 +6561,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 183,
+            "y": 173,
             "w": 12,
             "h": 7
           },
@@ -6384,7 +6638,7 @@
           }
         },
         {
-          "id": 73,
+          "id": 74,
           "type": "timeseries",
           "title": "主機記憶體使用率",
           "description": "**看什麼**：主機記憶體使用率。黃線 70%、紅線 85%。\n\n**正常**：< 70%。\n\n**異常時**：Redis 背景存檔時最多可能需要接近兩倍記憶體；太滿會被系統 OOM kill 或用到 swap 變很慢。",
@@ -6394,7 +6648,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 183,
+            "y": 173,
             "w": 12,
             "h": 7
           },
@@ -6475,7 +6729,7 @@
           }
         },
         {
-          "id": 74,
+          "id": 75,
           "type": "timeseries",
           "title": "主機網路（正值收、負值送）",
           "description": "**看什麼**：主機網卡每秒收送量（不含 lo、docker、veth 等虛擬網卡）。\n\n**正常**：遠低於網卡上限。\n\n**異常時**：接近上限（例如 1Gbps ≈ 125MB/s）就會變慢。",
@@ -6485,7 +6739,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 190,
+            "y": 180,
             "w": 12,
             "h": 7
           },
@@ -6568,7 +6822,7 @@
           }
         },
         {
-          "id": 75,
+          "id": 76,
           "type": "timeseries",
           "title": "主機磁碟 IOPS（正值讀、負值寫）",
           "description": "**看什麼**：每秒磁碟讀寫次數。Redis 平常幾乎不碰磁碟，存檔（RDB / AOF）時才會。\n\n**正常**：平時很低，存檔時短暫升高。\n\n**異常時**：AOF 開啟且寫入 IOPS 長時間很高 → 磁碟可能拖慢寫入（appendfsync always / everysec）。",
@@ -6578,7 +6832,7 @@
           },
           "gridPos": {
             "x": 12,
-            "y": 190,
+            "y": 180,
             "w": 12,
             "h": 7
           },
