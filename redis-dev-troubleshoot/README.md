@@ -67,6 +67,8 @@ Redis 一次只執行一個指令；一個 EVAL / EVALSHA / FCALL 從開始到�
 
 ## 容器記憶體上限 vs maxmemory（④）
 
+記憶體三個數字並排看：① 節點清單的「記憶體用量｜maxmemory｜主機記憶體」（④ 記憶體組成表也有）。主機記憶體是 Redis 回報的主機總記憶體（`INFO memory` 的 `total_system_memory`），在容器裡是主機 / VM 的、不是容器上限；顯示「未收集」= redis_exporter 要加 `--include-system-metrics`（v1.74.0 實測，沒加就沒有這個指標）。
+
 maxmemory 只跟 Redis 自己算的資料用量（`used_memory`）比；Docker / K8s 的記憶體上限、OOM kill 看的是**實際佔用**（RSS），多了碎片和程式開銷：
 
 - **實際佔用 ≈ 資料用量 × 碎片率**（常見 1.1～1.5）。④「用滿 maxmemory 時預估實際佔用」= maxmemory × 現在的碎片率，超過容器上限就代表資料還沒到 maxmemory，容器就先被 OOM kill。

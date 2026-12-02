@@ -751,7 +751,7 @@
         "w": 24,
         "h": 8
       },
-      "description": "**看什麼**：每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。\n\n**正常**：全部 Up；每台 master 都有一台 replica 且複寫「正常」；各 master 的 ops、key 數差不多。\n\n**異常時**：某台 ops / key 數明顯偏高 = 熱點 key 或 hash tag 把資料集中到同一個 slot。",
+      "description": "**看什麼**：每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。**記憶體用量**（used_memory）跟 **maxmemory** 比；**主機記憶體** = Redis 回報的主機總記憶體（在容器裡是主機 / VM 的，不是容器上限）。主機記憶體顯示「未收集」= redis_exporter 要加 --include-system-metrics。\n\n**正常**：全部 Up；每台 master 都有一台 replica 且複寫「正常」；各 master 的 ops、key 數差不多。\n\n**異常時**：某台 ops / key 數明顯偏高 = 熱點 key 或 hash tag 把資料集中到同一個 slot。",
       "targets": [
         {
           "datasource": {
@@ -856,6 +856,32 @@
           "range": false,
           "instant": true,
           "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance) (redis_memory_max_bytes{job=\"$cluster\"})",
+          "legendFormat": "__auto",
+          "refId": "I",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance) (redis_total_system_memory_bytes{job=\"$cluster\"} or redis_memory_used_bytes{job=\"$cluster\"} * 0)",
+          "legendFormat": "__auto",
+          "refId": "J",
+          "range": false,
+          "instant": true,
+          "format": "table"
         }
       ],
       "transformations": [
@@ -880,8 +906,10 @@
               "Value #D": 6,
               "Value #E": 7,
               "Value #F": 8,
-              "Value #G": 9,
-              "Value #H": 10
+              "Value #I": 9,
+              "Value #J": 10,
+              "Value #G": 11,
+              "Value #H": 12
             },
             "renameByName": {
               "instance": "節點",
@@ -892,7 +920,9 @@
               "redis_version": "版本",
               "Value #D": "運行時間",
               "Value #E": "ops/s (5分鐘平均)",
-              "Value #F": "記憶體",
+              "Value #F": "記憶體用量",
+              "Value #I": "maxmemory",
+              "Value #J": "主機記憶體",
               "Value #G": "連線數",
               "Value #H": "Key 數"
             }
@@ -1109,12 +1139,91 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "記憶體"
+              "options": "記憶體用量"
             },
             "properties": [
               {
                 "id": "unit",
                 "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "maxmemory"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "未設上限",
+                        "color": "orange",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "主機記憶體"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "未收集",
+                        "color": "text",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -3940,7 +4049,7 @@
         "w": 24,
         "h": 7
       },
-      "description": "**看什麼**：每個節點的記憶體拆開來看。**上次存檔多吃** = 最近一次背景存檔（RDB / AOF 重寫）期間，因為 fork 後資料被改動而多複製的記憶體（copy-on-write），存檔時實際佔用要再加上這一塊。\n\n**正常**：「用滿時預估實際佔用 + 上次存檔多吃」比容器記憶體上限低。\n\n**異常時**：超過容器上限 = 存檔或資料長到某個量時會被 OOM kill；client 緩衝很大 = 有 client 讀大 key 或讀太慢；Lua 腳本很大 = 動態組 EVAL 腳本。",
+      "description": "**看什麼**：每個節點的記憶體拆開來看。**上次存檔多吃** = 最近一次背景存檔（RDB / AOF 重寫）期間，因為 fork 後資料被改動而多複製的記憶體（copy-on-write），存檔時實際佔用要再加上這一塊。**主機記憶體** = Redis 回報的主機總記憶體（容器裡是主機 / VM 的，不是容器上限）；「未收集」= redis_exporter 要加 --include-system-metrics。\n\n**正常**：「用滿時預估實際佔用 + 上次存檔多吃」比容器記憶體上限低。\n\n**異常時**：超過容器上限 = 存檔或資料長到某個量時會被 OOM kill；client 緩衝很大 = 有 client 讀大 key 或讀太慢；Lua 腳本很大 = 動態組 EVAL 腳本。",
       "targets": [
         {
           "datasource": {
@@ -3977,6 +4086,19 @@
           "expr": "max by (instance) (redis_memory_max_bytes{job=\"$cluster\",instance=~\"$instance\"})",
           "legendFormat": "__auto",
           "refId": "C",
+          "range": false,
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (instance) (redis_total_system_memory_bytes{job=\"$cluster\",instance=~\"$instance\"} or redis_memory_used_bytes{job=\"$cluster\",instance=~\"$instance\"} * 0)",
+          "legendFormat": "__auto",
+          "refId": "K",
           "range": false,
           "instant": true,
           "format": "table"
@@ -4089,19 +4211,21 @@
               "Value #A": 1,
               "Value #B": 2,
               "Value #C": 3,
-              "Value #D": 4,
-              "Value #E": 5,
-              "Value #F": 6,
-              "Value #G": 7,
-              "Value #H": 8,
-              "Value #I": 9,
-              "Value #J": 10
+              "Value #K": 4,
+              "Value #D": 5,
+              "Value #E": 6,
+              "Value #F": 7,
+              "Value #G": 8,
+              "Value #H": 9,
+              "Value #I": 10,
+              "Value #J": 11
             },
             "renameByName": {
               "instance": "節點",
               "Value #A": "實際佔用",
               "Value #B": "資料用量",
               "Value #C": "maxmemory",
+              "Value #K": "主機記憶體",
               "Value #D": "碎片率",
               "Value #E": "用滿時預估實際佔用",
               "Value #F": "上次存檔多吃",
@@ -4177,6 +4301,37 @@
                       "0": {
                         "text": "未設上限",
                         "color": "orange",
+                        "index": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "主機記憶體"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "0": {
+                        "text": "未收集",
+                        "color": "text",
                         "index": 0
                       }
                     }

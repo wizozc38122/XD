@@ -169,12 +169,19 @@ tbl_targets = [
     tgt(f"max by (instance) (redis_memory_used_bytes{{{C}}})", ref="F", instant=True, fmt="table"),
     tgt(f"max by (instance) (redis_connected_clients{{{C}}})", ref="G", instant=True, fmt="table"),
     tgt(f"sum by (instance) (redis_db_keys{{{C}}})", ref="H", instant=True, fmt="table"),
+    tgt(f"max by (instance) (redis_memory_max_bytes{{{C}}})", ref="I", instant=True, fmt="table"),
+    # exporter 沒開 --include-system-metrics 時沒有這個指標 → 補 0,欄位顯示提示
+    tgt(f"max by (instance) (redis_total_system_memory_bytes{{{C}}} or redis_memory_used_bytes{{{C}}} * 0)", ref="J", instant=True, fmt="table"),
 ]
 def col(name, props):
     return {"matcher": {"id": "byName", "options": name}, "properties": props}
+# Redis 回報的主機總記憶體 (INFO total_system_memory);在容器裡是主機 / VM 的,不是容器上限
+HOSTMEM_COL = [{"id": "unit", "value": "bytes"}, {"id": "decimals", "value": 1},
+               {"id": "mappings", "value": vmap({"0": ("未收集", "text")})}]
 panels.append({
     "id": nid(), "type": "table", "title": "節點清單（現在）", "datasource": DS, "gridPos": gp(0, y, 24, 8),
-    "description": desc("每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。",
+    "description": desc("每個節點目前的角色、狀態與負載。Replica 的「跟隨 Master」是它複寫的來源；replica 的 ops 是從 master 複寫過來的寫入。"
+                        "**記憶體用量**（used_memory）跟 **maxmemory** 比；**主機記憶體** = Redis 回報的主機總記憶體（在容器裡是主機 / VM 的，不是容器上限）。主機記憶體顯示「未收集」= redis_exporter 要加 --include-system-metrics。",
                         "全部 Up；每台 master 都有一台 replica 且複寫「正常」；各 master 的 ops、key 數差不多。",
                         "某台 ops / key 數明顯偏高 = 熱點 key 或 hash tag 把資料集中到同一個 slot。"),
     "targets": tbl_targets,
@@ -183,12 +190,12 @@ panels.append({
         {"id": "organize", "options": {
             "excludeByName": {"Time": True, "Value #B": True},
             "indexByName": {"instance": 0, "role": 1, "Value #A": 2, "master_host": 3, "Value #C": 4,
-                            "redis_version": 5, "Value #D": 6, "Value #E": 7, "Value #F": 8, "Value #G": 9,
-                            "Value #H": 10},
+                            "redis_version": 5, "Value #D": 6, "Value #E": 7, "Value #F": 8, "Value #I": 9,
+                            "Value #J": 10, "Value #G": 11, "Value #H": 12},
             "renameByName": {"instance": "節點", "role": "角色", "Value #A": "狀態", "master_host": "跟隨 Master",
                              "Value #C": "複寫", "redis_version": "版本", "Value #D": "運行時間",
-                             "Value #E": "ops/s (5分鐘平均)", "Value #F": "記憶體", "Value #G": "連線數",
-                             "Value #H": "Key 數"}}},
+                             "Value #E": "ops/s (5分鐘平均)", "Value #F": "記憶體用量", "Value #I": "maxmemory",
+                             "Value #J": "主機記憶體", "Value #G": "連線數", "Value #H": "Key 數"}}},
         {"id": "sortBy", "options": {"sort": [{"field": "節點"}]}},
     ],
     "fieldConfig": {"defaults": {"custom": {"align": "auto", "cellOptions": {"type": "auto"}},
@@ -207,7 +214,12 @@ panels.append({
                         col("複寫", [{"id": "custom.width", "value": 70}]),
                         col("版本", [{"id": "custom.width", "value": 80}]),
                         col("ops/s (5分鐘平均)", [{"id": "unit", "value": "ops"}, {"id": "decimals", "value": 0}]),
-                        col("記憶體", [{"id": "unit", "value": "bytes"}]),
+                        col("記憶體用量", [{"id": "unit", "value": "bytes"}, {"id": "decimals", "value": 1}]),
+                        col("maxmemory", [{"id": "unit", "value": "bytes"}, {"id": "decimals", "value": 1},
+                                          {"id": "color", "value": {"mode": "fixed", "fixedColor": "text"}},
+                                          {"id": "mappings", "value": vmap({"0": ("未設上限", "orange")})},
+                                          {"id": "custom.cellOptions", "value": {"type": "color-text"}}]),
+                        col("主機記憶體", HOSTMEM_COL),
                         col("Key 數", [{"id": "unit", "value": "short"}]),
                     ]},
     "options": {"showHeader": True, "cellHeight": "sm", "footer": {"show": False}}})
@@ -522,6 +534,7 @@ panels += [
 y += 9
 mem_cols = [
     ("A", RSS, "實際佔用"), ("B", USED, "資料用量"), ("C", f"redis_memory_max_bytes{{{CI}}}", "maxmemory"),
+    ("K", f"redis_total_system_memory_bytes{{{CI}}} or {USED} * 0", "主機記憶體"),
     ("D", f"redis_mem_fragmentation_ratio{{{CI}}}", "碎片率"), ("E", FULL, "用滿時預估實際佔用"),
     ("F", f"max by (instance) (redis_rdb_last_cow_size_bytes{{{CI}}} or redis_aof_last_cow_size_bytes{{{CI}}})", "上次存檔多吃"),
     ("G", f"redis_memory_used_dataset_bytes{{{CI}}}", "其中：資料"),
@@ -533,7 +546,8 @@ mem_cols = [
 panels.append({
     "id": nid(), "type": "table", "title": "記憶體組成（現在，每個節點）", "datasource": DS, "gridPos": gp(0, y, 24, 7),
     "description": desc("每個節點的記憶體拆開來看。**上次存檔多吃** = 最近一次背景存檔（RDB / AOF 重寫）期間，因為 fork 後資料被改動而多複製的記憶體（copy-on-write），"
-                        "存檔時實際佔用要再加上這一塊。",
+                        "存檔時實際佔用要再加上這一塊。"
+                        "**主機記憶體** = Redis 回報的主機總記憶體（容器裡是主機 / VM 的，不是容器上限）；「未收集」= redis_exporter 要加 --include-system-metrics。",
                         "「用滿時預估實際佔用 + 上次存檔多吃」比容器記憶體上限低。",
                         "超過容器上限 = 存檔或資料長到某個量時會被 OOM kill；client 緩衝很大 = 有 client 讀大 key 或讀太慢；"
                         "Lua 腳本很大 = 動態組 EVAL 腳本。"),
@@ -550,6 +564,7 @@ panels.append({
                         col("節點", [{"id": "custom.minWidth", "value": 160}]),
                         col("碎片率", [{"id": "unit", "value": "none"}, {"id": "decimals", "value": 2}]),
                         col("maxmemory", [{"id": "mappings", "value": vmap({"0": ("未設上限", "orange")})}]),
+                        col("主機記憶體", HOSTMEM_COL),
                         col("用滿時預估實際佔用", [{"id": "custom.cellOptions", "value": {"type": "color-text"}},
                                                   {"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}])]},
     "options": {"showHeader": True, "cellHeight": "sm", "footer": {"show": False}}})
